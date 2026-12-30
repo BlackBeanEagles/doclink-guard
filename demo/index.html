@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocLink Guard · Bookmark lab</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f3f6fc;--muted:#acb6c9;--stroke:#343846;--green:#63e7ba;--purple:#b5a1ff;--red:#ff948e}
+body{margin:0;background:#101118;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main,header{width:min(1080px,92%);margin:auto}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid var(--stroke)}
+strong{font-size:19px}b.logo{font:28px Georgia;color:var(--purple);padding-right:8px}
+a{color:var(--purple);text-underline-offset:4px}
+h1{font-size:clamp(32px,4.4vw,58px);line-height:1.06;letter-spacing:-.047em;margin:34px 0 14px}
+p{color:var(--muted);margin:8px 0 22px}
+small,label,code,button,.tag{font:14px/1.5 Consolas,monospace}
+nav{justify-content:start;margin:24px 0 16px}
+button{background:#222431;border:1px solid #464859;border-radius:8px;padding:10px 16px;cursor:pointer;color:inherit}
+button:hover{border-color:var(--purple)}
+button[aria-pressed=true],#fix{background:#c1adff;color:#19102c;border-color:#c1adff;font-weight:bold}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article,section{border:1px solid var(--stroke);background:#191b25;border-radius:14px;padding:22px;min-width:0}
+.tag,label,small{color:var(--muted)}
+.tag{letter-spacing:.08em;font-size:13px}
+h2{font-size:25px;letter-spacing:-.03em;margin:12px 0}
+textarea{resize:vertical;width:100%;background:#101219;border:1px solid var(--stroke);border-radius:6px;padding:12px;color:#e5e5fc;font:15px/1.45 Consolas,monospace}
+section{margin-top:16px}
+section h2{margin:0}
+#report{max-height:235px;overflow:auto}
+.result{border-top:1px solid var(--stroke);padding:12px 0;overflow-wrap:anywhere}
+.result code{color:var(--purple)}
+.ok{color:var(--green)}
+.bad{color:var(--red)}
+footer{padding:22px 0 36px}
+[hidden]{display:none!important}
+@media(max-width:670px){.grid{grid-template-columns:1fr}article,section{padding:15px}nav button{padding:9px}h1{margin-top:20px}}
+</style>
+<header><strong><b class="logo">♞</b>DocLink Guard</strong><a href="https://github.com/BlackBeanEagles/doclink-guard">GitHub ↗</a></header>
+<main>
+<h1>Same bookmark. <span style="color:var(--purple)">Wrong release.</span></h1>
+<p>Compare two Markdown versions to see where saved links land after a pull request.</p>
+<nav aria-label="Examples">
+<button data-case="release">New release</button><button data-case="rename">Renamed heading</button><button data-case="custom">Your Markdown</button>
+</nav>
+<div class="grid">
+<article><label for="base">BASE · Published document</label><textarea id="base" rows="8" spellcheck="false"></textarea></article>
+<article><label for="proposal">PR · Proposed document</label><textarea id="proposal" rows="8" spellcheck="false"></textarea></article>
+</div>
+<section>
+<div class="row"><h2 id="status" aria-live="polite"></h2><div><button id="reset">Reset</button> <button id="fix">Apply repair</button></div></div>
+<p id="hint"></p><div id="report"></div>
+</section>
+<footer class="row"><small>Runs in your browser · Markdown stays on this device</small><a href="https://github.com/BlackBeanEagles/doclink-guard/blob/main/EVIDENCE.md">View the release-please replay ↗</a></footer>
+</main>
+<script type="module" src="./lab.mjs"></script>
+</html>

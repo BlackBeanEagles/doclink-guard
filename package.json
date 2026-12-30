@@ -1,0 +1,17 @@
+{
+  "name": "doclink-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build-parser.mjs",
+    "test": "node --test",
+    "prove": "node scripts/prove.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.0",
+    "github-slugger": "2.0.0",
+    "markdown-it": "14.1.0"
+  }
+}

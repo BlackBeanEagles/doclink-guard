@@ -1,0 +1,6 @@
+version: 1
+environment:
+  packages: [git, nodejs-22]
+checks:
+  doclink-guard:
+    cmd: node doclink-guard/check.mjs
