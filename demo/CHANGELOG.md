@@ -2,7 +2,7 @@
 
 ## v2.3
 
-### Features
+### Features in v2.3
 
 Adds audit filters.
 
